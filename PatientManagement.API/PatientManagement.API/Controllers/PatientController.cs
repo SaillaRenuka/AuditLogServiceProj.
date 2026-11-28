@@ -20,5 +20,16 @@ namespace PatientManagement.API.Controllers
 
         }
 
+        [HttpPut("{id}")]
+        public IActionResult UpdatePatient(int id, Patient patient)
+        {
+            if (id != patient.Id)
+            {
+                return BadRequest();
+            }
+
+            return Ok("Patient updated successfully");
+        }
+
     }
 }
