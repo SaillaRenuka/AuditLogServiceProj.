@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="AuditLog.API/AuditLog.API.csproj" />
+  <Project Path="AuditLog.Application/AuditLog.Application.csproj" />
+  <Project Path="AuditLog.Domain/AuditLog.Domain.csproj" />
+  <Project Path="AuditLog.Infrastructure/AuditLog.Infrastructure.csproj" />
+  <Project Path="AuditLog.Tests/AuditLog.Tests.csproj" Id="90abd817-4925-4159-b4e9-0ebdc7db15db" />
+</Solution>
