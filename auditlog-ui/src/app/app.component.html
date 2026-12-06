@@ -1,0 +1,212 @@
+<div class="page">
+  <header>
+    <h1>Audit Log Service</h1>
+    <p>View audit records and create a new audit event.</p>
+  </header>
+
+  <section class="create-card">
+  <h2>Create Audit Record</h2>
+
+<form
+  class="audit-form"
+  #auditForm="ngForm"
+  (ngSubmit)="createAuditLog()">
+
+  <div class="form-field">
+    <label for="eventType">Event Type</label>
+    <input
+      id="eventType"
+      name="eventType"
+      type="text"
+      placeholder="e.g. AccountViewed"
+      [(ngModel)]="newAuditLog.eventType"
+      required
+    />
+  </div>
+
+  <div class="form-field">
+    <label for="actorId">Actor ID</label>
+    <input
+      id="actorId"
+      name="actorId"
+      type="text"
+      placeholder="e.g. test-user"
+      [(ngModel)]="newAuditLog.actorId"
+      required
+    />
+  </div>
+
+  <div class="form-field">
+    <label for="resourceType">Resource Type</label>
+    <input
+      id="resourceType"
+      name="resourceType"
+      type="text"
+      placeholder="e.g. Account"
+      [(ngModel)]="newAuditLog.resourceType"
+      required
+    />
+  </div>
+
+  <div class="form-field">
+    <label for="resourceId">Resource ID</label>
+    <input
+      id="resourceId"
+      name="resourceId"
+      type="text"
+      placeholder="e.g. account-test-009"
+      [(ngModel)]="newAuditLog.resourceId"
+      required
+    />
+  </div>
+
+  <div class="form-field payload-field">
+    <label for="payload">Payload</label>
+    <textarea
+      id="payload"
+      name="payload"
+      rows="4"
+      placeholder="Describe the event"
+      [(ngModel)]="newAuditLog.payload"
+      required
+    ></textarea>
+  </div>
+
+  <div class="form-actions">
+    <button
+      type="submit"
+      [disabled]="isSaving || auditForm.invalid">
+      {{ isSaving ? 'Creating...' : 'Create Audit Record' }}
+    </button>
+  </div>
+</form></section>
+
+  <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+  <p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+  <section class="records">
+    <div class="records-heading">
+  <h2>Audit Records</h2>
+
+  <div class="record-actions">
+    <button
+      type="button"
+      (click)="loadAuditLogs()"
+      [disabled]="isLoading">
+      {{ isLoading ? 'Loading...' : 'Refresh Records' }}
+    </button>
+    <button type="button" (click)="exportAuditLogs()">
+  Export Audit Logs
+</button>
+
+    <button
+      type="button"
+      (click)="verifyAuditChain()"
+      [disabled]="isVerifying">
+      {{ isVerifying ? 'Verifying...' : 'Verify Audit Chain' }}
+    </button>
+  </div>
+</div>
+
+    <div class="verification-result" *ngIf="verificationResult">
+  <h3>Audit Chain Verification</h3>
+
+  <p *ngIf="verificationResult.isValid" class="success">
+    Audit chain is valid. No integrity issues were found.
+  </p>
+
+  <p *ngIf="!verificationResult.isValid" class="error">
+    Audit chain verification failed.
+  </p>
+
+  <p *ngIf="!verificationResult.isValid">
+    Failed Record ID: {{ verificationResult.failedRecordId }}
+  </p>
+
+  <p *ngIf="!verificationResult.isValid">
+    Violation Type: {{ verificationResult.violationType }}
+  </p>
+</div>
+
+    <p *ngIf="isLoading">Loading audit records...</p>
+
+    <p *ngIf="!isLoading && !errorMessage && auditLogs.length === 0">
+      No audit records found.
+    </p>
+
+    <div class="table-wrapper" *ngIf="auditLogs.length > 0">
+      <table>
+        <thead>
+          <tr>
+           
+            <th>Event Type</th>
+            <th>Actor</th>
+            <th>Resource</th>
+            <th>Timestamp</th>
+            <th>Current Hash</th>
+            <th>Archived</th>
+            <th>Actions</th>
+            <th>Payload</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let log of auditLogs">
+          
+            <td>{{ log.eventType }}</td>
+            <td>{{ log.actorId }}</td>
+            <td>{{ log.resourceType }} / {{ log.resourceId }}</td>
+            <td>{{ log.timestamp | date:'medium' }}</td>
+            <td class="hash">{{ log.currentHash }}</td>
+            <td>
+  <span class="status" [class.status-yes]="log.isArchived">
+    {{ log.isArchived ? 'Archived' : 'Not archived' }}
+  </span>
+</td>
+
+<td class="actions-cell">
+  <button
+    *ngIf="!log.isArchived"
+    type="button"
+    class="action-button"
+    (click)="archiveAuditLog(log.id)">
+    Archive
+  </button>
+
+  <button
+    *ngIf="!log.isRedacted"
+    type="button"
+    class="action-button redact-button"
+    (click)="redactAuditLog(log.id)">
+    Redact
+  </button>
+
+  <span *ngIf="log.isRedacted" class="status status-redacted">
+    Redacted
+  </span>
+</td>
+<td>{{ log.payload }}</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+   <div class="pagination">
+  <button
+    type="button"
+    class="pagination-button"
+    (click)="previousPage()"
+    [disabled]="pageNumber === 1 || isLoading">
+    Previous
+  </button>
+
+  <span class="page-number">Page {{ pageNumber }}</span>
+
+  <button
+    type="button"
+    class="pagination-button"
+    (click)="nextPage()"
+    [disabled]="!hasNextPage || isLoading">
+    Next
+  </button>
+</div>
+  </section>
+</div>

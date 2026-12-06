@@ -88,8 +88,10 @@ public class AuditLogRepository : IAuditLogRepository
             auditLogs = auditLogs.Where(a => a.Timestamp <= query.To.Value);
 
         return await auditLogs
-            .OrderBy(a => a.Id)
-            .ToListAsync();
+    .OrderBy(a => a.Id)
+    .ToListAsync();
+
+
     }
 
     public async Task<AuditLogEntity?> GetLatestAsync()
