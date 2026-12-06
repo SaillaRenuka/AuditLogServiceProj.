@@ -1,8 +1,11 @@
+using AuditLog.API.Middleware;
 using AuditLog.Application.Interfaces;
 using AuditLog.Application.Services;
 using AuditLog.Infrastructure.Persistence;
 using AuditLog.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
+
+
 var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddStackExchangeRedisCache(options =>
 {
@@ -50,6 +53,9 @@ app.UseHttpsRedirection();
 app.UseCors("AngularApp");
 
 app.UseAuthorization();
+app.UseMiddleware<ExceptionHandlingMiddleware>();
+
+
 
 app.MapControllers();
 

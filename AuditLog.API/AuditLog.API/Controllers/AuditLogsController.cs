@@ -41,6 +41,7 @@ namespace AuditLog.API.Controllers
         }
 
         [HttpGet]
+        
         public async Task<ActionResult<List<AuditLogResponse>>> GetAll(
     [FromQuery] AuditLogQuery query)
         {
