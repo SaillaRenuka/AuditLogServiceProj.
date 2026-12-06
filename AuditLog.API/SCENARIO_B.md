@@ -1,3 +1,5 @@
+
+
 # Scenario B — Retention, Redaction, and Export
 
 ## Requirement
@@ -15,9 +17,11 @@ The service uses a configurable retention period (`AuditRetention:RetentionDays`
 
 ## Redaction
 
-The redaction endpoint replaces the payload with `[REDACTED]` and preserves the payload hash.
+The redaction endpoint replaces the payload with `[REDACTED]` and preserves the original payload hash.
 
 This allows the record to remain in the audit chain without retaining the original payload. The record is marked as redacted, and the service prevents redacting an already-redacted record.
+
+The current test database has a known integrity failure at record 6, so the full chain does not currently verify successfully.
 
 ## Export
 
@@ -40,3 +44,4 @@ The current test database has a known `CurrentHashMismatch` at record 6 from an 
 - The export includes chain records and verification information, but independent verification by a separate recipient has not yet been implemented or tested.
 - Archiving marks records as archived; it does not move them to separate storage.
 - The current test database contains the documented integrity failure at record 6.
+

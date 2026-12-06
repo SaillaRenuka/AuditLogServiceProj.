@@ -7,6 +7,11 @@ I implemented an Audit Log Service using a layered .NET solution:
 - **Application:** Audit log operations and business logic.
 - **Infrastructure:** Database access and persistence.
 - **API:** HTTP endpoints for creating, querying, verifying, archiving, redacting, and exporting audit logs.
+Angular UI: Added an Angular frontend to create and view audit records, refresh the record list, archive and redact records, export audit logs, and verify the audit chain.
+ UI pagination: Added pagination to the audit-record table, with Previous/Next controls.
+
+
+
 
 ## Key Decisions
 
@@ -19,11 +24,13 @@ I implemented an Audit Log Service using a layered .NET solution:
 
 ## Validation
 
-I tested the API using Swagger, including creating, querying, archiving, redacting, exporting, and verifying records.
+I tested the API using Swagger, including creating, querying, archiving, redacting, exporting, and verifying records.I also tested the Angular UI for creating and displaying audit records and navigating between pages.
 
 The current test database has a known `CurrentHashMismatch` at record 6 from an earlier tampering test. Verification reports this failure; the database has not been reset.
 
 ## Assumptions and Limitations
+
+The Angular UI is a demonstration interface for interacting with the API; the API remains responsible for validation and business logic.
 
 - Server-generated UTC timestamps are used.
 - The retention period is configurable.
